@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfólio — Thiago Gonçalves</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f2ec;
+    --surface: #ffffff;
+    --surface2: #eeebe3;
+    --ink: #1a1814;
+    --ink2: #4a4640;
+    --ink3: #8a857d;
+    --accent: #2d5a3d;
+    --accent-light: #e8f2eb;
+    --accent2: #1a3a5c;
+    --accent2-light: #e6edf5;
+    --gold: #b8860b;
+    --gold-light: #faf3e0;
+    --border: #d8d4cc;
+    --radius: 4px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* ── HEADER ── */
+  .hero {
+    background: var(--ink);
+    color: #f5f2ec;
+    padding: 80px 40px 64px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 360px; height: 360px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0.12;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 20%;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: var(--gold);
+    opacity: 0.08;
+  }
+  .hero-inner { max-width: 900px; margin: 0 auto; position: relative; z-index: 1; }
+  .hero-tag {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(184,134,11,0.4);
+    padding: 4px 12px;
+    border-radius: 2px;
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(40px, 6vw, 68px);
+    line-height: 1.1;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: #a8c5ad;
+  }
+  .hero-sub {
+    font-size: 18px;
+    color: rgba(245,242,236,0.6);
+    margin-bottom: 36px;
+    font-weight: 300;
+  }
+  .hero-pills { display: flex; gap: 10px; flex-wrap: wrap; }
+  .pill {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(245,242,236,0.8);
+    padding: 6px 16px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 400;
+  }
+
+  /* ── LAYOUT ── */
+  .page { max-width: 900px; margin: 0 auto; padding: 64px 40px; }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-bottom: 72px;
+  }
+  .about-text p {
+    font-size: 17px;
+    line-height: 1.75;
+    color: var(--ink2);
+    margin-bottom: 16px;
+  }
+  .about-text p strong { color: var(--ink); font-weight: 600; }
+  .about-aside { display: flex; flex-direction: column; gap: 16px; }
+  .info-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+  }
+  .info-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--ink3);
+    margin-bottom: 6px;
+  }
+  .info-value {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  /* ── SECTION TITLE ── */
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--ink3);
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 4vw, 40px);
+    line-height: 1.15;
+    margin-bottom: 40px;
+    color: var(--ink);
+  }
+  .divider {
+    width: 48px; height: 3px;
+    background: var(--accent);
+    margin-bottom: 16px;
+    border-radius: 2px;
+  }
+
+  /* ── PROJECT CARDS ── */
+  .projects { display: flex; flex-direction: column; gap: 48px; margin-bottom: 72px; }
+
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .project-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.08); }
+
+  .project-header {
+    padding: 36px 40px 28px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+  }
+  .project-header.green { border-top: 4px solid var(--accent); }
+  .project-header.blue { border-top: 4px solid var(--accent2); }
+
+  .project-icon {
+    width: 56px; height: 56px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+    flex-shrink: 0;
+  }
+  .project-icon.green { background: var(--accent-light); }
+  .project-icon.blue { background: var(--accent2-light); }
+
+  .project-meta { flex: 1; }
+  .project-type {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .project-type.green { color: var(--accent); }
+  .project-type.blue { color: var(--accent2); }
+
+  .project-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  .project-tagline {
+    font-size: 14px;
+    color: var(--ink3);
+    font-weight: 400;
+  }
+
+  .project-body { padding: 32px 40px; }
+  .project-desc {
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--ink2);
+    margin-bottom: 28px;
+  }
+
+  .features-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--ink3);
+    margin-bottom: 14px;
+  }
+  .features-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+  .feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--ink2);
+    line-height: 1.5;
+  }
+  .feature-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+  .feature-dot.green { background: var(--accent); }
+  .feature-dot.blue { background: var(--accent2); }
+
+  .tech-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tech-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    padding: 4px 12px;
+    border-radius: 100px;
+    border: 1px solid;
+  }
+  .tech-badge.green {
+    background: var(--accent-light);
+    color: var(--accent);
+    border-color: rgba(45,90,61,0.2);
+  }
+  .tech-badge.blue {
+    background: var(--accent2-light);
+    color: var(--accent2);
+    border-color: rgba(26,58,92,0.2);
+  }
+  .tech-badge.neutral {
+    background: var(--surface2);
+    color: var(--ink3);
+    border-color: var(--border);
+  }
+
+  /* ── QA HIGHLIGHT ── */
+  .qa-highlight {
+    background: var(--gold-light);
+    border: 1px solid rgba(184,134,11,0.25);
+    border-left: 4px solid var(--gold);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-top: 24px;
+  }
+  .qa-highlight .qa-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .qa-highlight p {
+    font-size: 14px;
+    color: #5a4a00;
+    line-height: 1.65;
+  }
+
+  /* ── SKILLS ── */
+  .skills-section { margin-bottom: 72px; }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .skill-group {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px;
+  }
+  .skill-group-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--ink3);
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .skill-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--ink2);
+    margin-bottom: 8px;
+  }
+  .skill-item::before {
+    content: '';
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--border);
+    flex-shrink: 0;
+  }
+
+  /* ── CLOSING ── */
+  .closing {
+    background: var(--ink);
+    color: #f5f2ec;
+    padding: 64px 40px;
+    text-align: center;
+  }
+  .closing-inner { max-width: 600px; margin: 0 auto; }
+  .closing h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 4vw, 40px);
+    margin-bottom: 16px;
+  }
+  .closing h2 em { font-style: italic; color: #a8c5ad; }
+  .closing p {
+    font-size: 16px;
+    color: rgba(245,242,236,0.65);
+    line-height: 1.7;
+    margin-bottom: 32px;
+  }
+  .closing-tag {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    color: rgba(245,242,236,0.4);
+    margin-top: 48px;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 700px) {
+    .hero { padding: 48px 24px 40px; }
+    .page { padding: 48px 24px; }
+    .about-grid { grid-template-columns: 1fr; }
+    .project-header { flex-direction: column; gap: 16px; padding: 24px; }
+    .project-body { padding: 24px; }
+    .features-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .closing { padding: 48px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Portfólio de Projetos</div>
+    <h1>Thiago<br><em>Gonçalves</em></h1>
+    <p class="hero-sub">Analista e Desenvolvedor de Sistemas · Foco em QA</p>
+    <div class="hero-pills">
+      <span class="pill">38 anos</span>
+      <span class="pill">Recém-formado ADS</span>
+      <span class="pill">Projetos reais entregues</span>
+      <span class="pill">Interesse em Quality Assurance</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── SOBRE ── -->
+<main class="page">
+  <div class="about-grid">
+    <div class="about-text">
+      <div class="divider"></div>
+      <div class="section-label">Sobre mim</div>
+      <p>Sou recém-formado em <strong>Análise e Desenvolvimento de Sistemas</strong>, pai de um filho de 5 anos, e estou em busca da minha primeira oportunidade formal na área de tecnologia — com foco em <strong>Qualidade de Software (QA)</strong>.</p>
+      <p>Cheguei à tecnologia com propósito. Durante a graduação não me limitei à sala de aula: desenvolvi aplicações reais do zero, aprendi a documentar, testar e iterar sobre sistemas funcionais. Cada projeto foi uma escola.</p>
+      <p>Minha atenção quase sempre está voltada para o que pode falhar. Identifico inconsistências antes dos usuários, questiono fluxos e penso na experiência de ponta a ponta — características naturais para quem quer trabalhar com QA.</p>
+    </div>
+    <div class="about-aside">
+      <div class="info-card">
+        <div class="info-label">Formação</div>
+        <div class="info-value">Análise e Desenvolvimento de Sistemas</div>
+      </div>
+      <div class="info-card">
+        <div class="info-label">Interesse principal</div>
+        <div class="info-value">Quality Assurance · Testes de Software</div>
+      </div>
+      <div class="info-card">
+        <div class="info-label">Projetos no portfólio</div>
+        <div class="info-value">2 aplicações completas desenvolvidas</div>
+      </div>
+      <div class="info-card">
+        <div class="info-label">Status</div>
+        <div class="info-value" style="color: var(--accent);">Disponível para oportunidades</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PROJETOS ── -->
+  <div class="section-label">Projetos desenvolvidos</div>
+  <h2 class="section-title">Aplicações criadas<br><span style="font-family:'DM Serif Display',serif; font-style:italic; color:var(--ink3);">do zero</span></h2>
+
+  <div class="projects">
+
+    <!-- PROJETO 1: SOJA -->
+    <div class="project-card">
+      <div class="project-header green">
+        <div class="project-icon green">🌾</div>
+        <div class="project-meta">
+          <div class="project-type green">Agronegócio · Gestão Operacional</div>
+          <div class="project-name">App de Gestão de Soja</div>
+          <div class="project-tagline">Controle de carga, descarga e romaneio em tempo real</div>
+        </div>
+      </div>
+      <div class="project-body">
+        <p class="project-desc">
+          Aplicação completa para o controle logístico de cargas de soja, desenvolvida com foco em operações de campo reais. O sistema permite registrar e acompanhar lançamentos de carga e descarga, gerenciar depositantes e depósitos, e visualizar métricas operacionais em tempo real — com sincronização via Firebase para uso colaborativo.
+        </p>
+
+        <div class="features-title">Funcionalidades entregues</div>
+        <div class="features-grid">
+          <div class="feature-item"><div class="feature-dot green"></div>Lançamentos de carga e descarga com romaneio</div>
+          <div class="feature-item"><div class="feature-dot green"></div>Cadastro de depositantes e depósitos</div>
+          <div class="feature-item"><div class="feature-dot green"></div>Painel de métricas: sacas, toneladas, médias</div>
+          <div class="feature-item"><div class="feature-dot green"></div>Exportação de dados para Excel (XLSX)</div>
+          <div class="feature-item"><div class="feature-dot green"></div>Banco de dados em tempo real com Firebase</div>
+          <div class="feature-item"><div class="feature-dot green"></div>Interface responsiva para uso em campo</div>
+        </div>
+
+        <div class="features-title">Tecnologias</div>
+        <div class="tech-row" style="margin-bottom: 24px;">
+          <span class="tech-badge green">HTML / CSS / JS</span>
+          <span class="tech-badge green">Firebase Firestore</span>
+          <span class="tech-badge green">SheetJS (XLSX)</span>
+          <span class="tech-badge neutral">IBM Plex Fonts</span>
+          <span class="tech-badge neutral">Bebas Neue</span>
+        </div>
+
+        <div class="qa-highlight">
+          <div class="qa-label">Visão QA aplicada neste projeto</div>
+          <p>Validação de regras de negócio específicas do setor — como consistência entre romaneios, notas fiscais e pesos. Testes de sincronização de dados em tempo real e verificação de integridade ao importar/exportar planilhas. O domínio do problema (agronegócio) exigiu entender o fluxo operacional antes de validar qualquer funcionalidade.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJETO 2: FINANCEIRO -->
+    <div class="project-card">
+      <div class="project-header blue">
+        <div class="project-icon blue">💼</div>
+        <div class="project-meta">
+          <div class="project-type blue">Gestão Empresarial · Financeiro</div>
+          <div class="project-name">Sistema Financeiro Empresarial</div>
+          <div class="project-tagline">Dashboard completo de gestão financeira com DRE e gráficos</div>
+        </div>
+      </div>
+      <div class="project-body">
+        <p class="project-desc">
+          Sistema robusto de gerenciamento financeiro empresarial com múltiplos módulos integrados. Desenvolvido com tema dark profissional, inclui fluxo de caixa, contas a pagar e receber, notas fiscais, saldos bancários e DRE — tudo com gráficos interativos, filtros avançados e exportação de dados.
+        </p>
+
+        <div class="features-title">Módulos desenvolvidos</div>
+        <div class="features-grid">
+          <div class="feature-item"><div class="feature-dot blue"></div>Painel com métricas e gráficos em tempo real</div>
+          <div class="feature-item"><div class="feature-dot blue"></div>Fluxo de caixa com filtros avançados</div>
+          <div class="feature-item"><div class="feature-dot blue"></div>Contas a pagar e a receber com status</div>
+          <div class="feature-item"><div class="feature-dot blue"></div>Controle de notas fiscais</div>
+          <div class="feature-item"><div class="feature-dot blue"></div>DRE — Demonstrativo de Resultado</div>
+          <div class="feature-item"><div class="feature-dot blue"></div>Gerenciamento de bancos e saldos</div>
+          <div class="feature-item"><div class="feature-dot blue"></div>Alertas de vencimentos e inadimplência</div>
+          <div class="feature-item"><div class="feature-dot blue"></div>Exportação CSV e configurações da empresa</div>
+        </div>
+
+        <div class="features-title">Tecnologias</div>
+        <div class="tech-row" style="margin-bottom: 24px;">
+          <span class="tech-badge blue">HTML / CSS / JS</span>
+          <span class="tech-badge blue">Chart.js</span>
+          <span class="tech-badge blue">LocalStorage</span>
+          <span class="tech-badge neutral">CSS Grid / Flex</span>
+          <span class="tech-badge neutral">Dark Theme System</span>
+        </div>
+
+        <div class="qa-highlight">
+          <div class="qa-label">Visão QA aplicada neste projeto</div>
+          <p>Validações de entrada em todos os campos financeiros, consistência de saldos após lançamentos, alertas automáticos para vencimentos — testando tanto o caminho feliz quanto cenários de erro. A lógica do DRE exigiu testes de cálculo com múltiplos cenários. Qualquer inconsistência num sistema financeiro tem impacto direto no negócio.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── HABILIDADES ── -->
+  <div class="skills-section">
+    <div class="section-label">Competências</div>
+    <h2 class="section-title">Habilidades &<br><span style="font-family:'DM Serif Display',serif; font-style:italic; color:var(--ink3);">conhecimentos</span></h2>
+
+    <div class="skills-grid">
+      <div class="skill-group">
+        <div class="skill-group-title">Desenvolvimento</div>
+        <div class="skill-item">HTML, CSS, JavaScript</div>
+        <div class="skill-item">Lógica de programação</div>
+        <div class="skill-item">SQL básico</div>
+        <div class="skill-item">Git básico</div>
+        <div class="skill-item">Firebase / NoSQL</div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Qualidade de Software</div>
+        <div class="skill-item">Testes manuais</div>
+        <div class="skill-item">Validação de regras de negócio</div>
+        <div class="skill-item">Identificação e reporte de bugs</div>
+        <div class="skill-item">Análise de fluxos de usuário</div>
+        <div class="skill-item">Documentação técnica</div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Análise de Sistemas</div>
+        <div class="skill-item">Levantamento de requisitos</div>
+        <div class="skill-item">Modelagem de dados</div>
+        <div class="skill-item">Análise de processos</div>
+        <div class="skill-item">Visão de produto</div>
+        <div class="skill-item">Melhoria contínua</div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ── CLOSING ── -->
+<section class="closing">
+  <div class="closing-inner">
+    <h2>Pronto para <em>contribuir</em></h2>
+    <p>Busco minha primeira oportunidade formal na área de TI, com ênfase em QA. Tenho projetos reais no portfólio, vontade genuína de aprender e a responsabilidade de quem sabe o que está em jogo.</p>
+    <p>Se você procura alguém comprometido e com sede de crescer — pode contar comigo.</p>
+    <div class="closing-tag">Thiago Gonçalves · Analista e Desenvolvedor de Sistemas · 2025</div>
+  </div>
+</section>
+
+</body>
+</html>
